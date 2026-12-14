@@ -1,0 +1,14 @@
+# Build checklist
+- [x] Design system, header, footer, waves, FAQ, CTA
+- [x] Home (11 blocks)
+- [x] Product x3, use cases x5, industries x5
+- [x] Pricing, enterprise, integrations
+- [x] About, careers, partners, wall of love, demos, change log, competitions, security, help
+- [x] Blog + articles, case studies (labelled scenarios)
+- [x] Book a demo, DSAR forms (saved to database)
+- [x] Privacy, terms, cookie, DPA
+- [x] Auth: sign up, log in, log out, recover, reset, protected routes
+- [x] App: dashboard, buyers, roleplay, scorecards, sessions, calls, deals, assignments, leaderboard, assistant, analytics, team, billing, settings, notifications
+- [x] Database schema + RLS
+- [x] AI (Gemini), plan limits, payment links, admin activation
+- [x] Webpack build, visual comparison, push
