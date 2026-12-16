@@ -11,7 +11,7 @@ const money = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 
 export default async function Deals({ searchParams }: { searchParams: Promise<{ stage?: string }> }) {
   const { stage } = await searchParams;
   const { db, plan } = await context();
-  if (!plan.perform) return <><Title>Deals</Title><Upgrade plan="Perform" /></>;
+  if (!plan.deals) return <><Title>Deals</Title><Upgrade plan="Pro" /></>;
   const { data } = await db.from("deals").select("*").order("created_at", { ascending: false });
   const all = data ?? [], rows = all.filter((d) => !stage || d.stage === stage);
   const sum = (s: typeof all) => s.reduce((t, d) => t + Math.round(Number(d.value) * 100), 0) / 100;

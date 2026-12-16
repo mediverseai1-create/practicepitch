@@ -6,7 +6,7 @@ import { LANGUAGES } from "@/lib/defaults";
 
 export default async function Calls() {
   const { db, plan } = await context();
-  if (!plan.perform) return <><Title>Real calls</Title><Upgrade plan="Perform" /></>;
+  if (!plan.perform) return <><Title>Real calls</Title><Upgrade plan="Plus and Pro" /></>;
   const [{ data }, { data: deals }] = await Promise.all([db.from("sessions").select("id,title,kind,score,status,created_at").eq("kind", "call").order("created_at", { ascending: false }).limit(100), db.from("deals").select("id,name").limit(100)]);
   return (<>
     <Title sub="Upload a transcript or short recording. Make sure everyone on the call consented to recording.">Real calls</Title>

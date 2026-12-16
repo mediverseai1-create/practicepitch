@@ -16,11 +16,11 @@ export function Faq({ items, title = "Frequently\nasked questions" }: { items: r
   return (<section className="border-t border-rule"><div className="wrap grid gap-10 py-16 lg:grid-cols-[2fr_3fr]">
     <div><p className="kicker mb-4">Questions</p><h2 className="h2 whitespace-pre-line">{title}</h2>
       <p className="kicker mt-8 mb-3">Ask AI about PracticePitch</p>
-      <div className="flex flex-wrap">{ai.map(([n, h]) => <a key={n} href={h} target="_blank" rel="noreferrer" className="border border-rule px-3 py-2.5 font-mono text-[10px] uppercase hover:bg-bone hover:text-ink">{n}</a>)}</div>
+      <div className="flex flex-wrap">{ai.map(([n, h]) => <a key={n} href={h} target="_blank" rel="noreferrer" aria-label={`Ask ${n}`} title={`Ask ${n}`} className="-ml-px flex h-[54px] w-[54px] items-center justify-center border border-rule font-mono text-sm hover:bg-bone hover:text-ink">{n.slice(0, 2)}</a>)}</div>
     </div>
     <div>{items.map(([question, answer]) => (
       <details key={question} className="group border-b border-rule">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-mono text-[12px] uppercase">{question}<span className="text-lg group-open:rotate-45">+</span></summary>
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-8 font-mono text-[13px] uppercase">{question}<span className="text-lg group-open:rotate-45">+</span></summary>
         <p className="copy max-w-2xl pb-6">{answer}</p>
       </details>))}
     </div>
@@ -28,9 +28,9 @@ export function Faq({ items, title = "Frequently\nasked questions" }: { items: r
 }
 
 export function Cta({ title = "Make your strongest selling\nthe way everyone sells.", text = "Open a free account, pick an AI buyer and run your first conversation. You will get a scored review showing what landed, what slipped and what to try next." }) {
-  return (<section className="border-t border-rule"><div className="wrap grid items-center gap-8 py-20 md:grid-cols-2">
+  return (<section className="border-t border-rule"><div className="wrap grid min-h-[390px] items-center gap-8 py-12 md:grid-cols-[2fr_3fr]">
     <div><h2 className="h2 whitespace-pre-line">{title}</h2><p className="copy mt-5 mb-7 max-w-lg">{text}</p><Buttons /></div>
-    <Waves variant="flow" className="h-56" />
+    <Waves variant="bloom" className="h-72 md:h-[340px]" />
   </div></section>);
 }
 

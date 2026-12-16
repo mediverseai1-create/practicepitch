@@ -25,6 +25,6 @@ export default async function Buyers({ searchParams }: { searchParams: Promise<{
         {manager && b.key.length > 20 && <div className="mt-3"><Delete table="buyers" id={b.key} /></div>}
       </div>))}</div>
     <h2 className="h3 mb-4 mt-12 !text-xl">Build a buyer</h2>
-    {planId === "free" ? <Upgrade plan="Practice and Perform" /> : <BuyerBuilder />}
+    {planId === "free" ? <Upgrade plan="any paid plan" /> : <BuyerBuilder />}
   </>);
 }

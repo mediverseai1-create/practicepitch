@@ -4,7 +4,7 @@ create table public.organizations (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 1 and 80),
   join_code text not null unique default substr(replace(gen_random_uuid()::text,'-',''),1,16),
-  plan text not null default 'free' check (plan in ('free','practice','perform')),
+  plan text not null default 'free' check (plan in ('free','starter','plus','pro')),
   plan_expires_at timestamptz,
   created_at timestamptz not null default now()
 );

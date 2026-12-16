@@ -4,7 +4,7 @@ AI sales roleplay, call review and coaching. Next.js 16 (App Router, Webpack), R
 ## Local setup
 1. `npm install`
 2. Copy `.env.example` to `.env.local` and fill it in.
-3. In Supabase, open the SQL editor and run `supabase/schema.sql` once.
+3. In Supabase, open the SQL editor and run `supabase/schema.sql` once (projects created from the first version also run `supabase/002_plans.sql`).
 4. `npm run dev`
 
 `npm test` (scoring and row-level security), `npm run typecheck`, `npm run build`, `npm run start`.
@@ -21,8 +21,8 @@ AI sales roleplay, call review and coaching. Next.js 16 (App Router, Webpack), R
 | NEXT_PUBLIC_SUPABASE_ANON_KEY | public | anon / publishable key |
 | SUPABASE_SERVICE_ROLE_KEY | secret | server writes, usage limits |
 | GEMINI_API_KEY | secret | roleplay, scoring, Scout |
-| GEMINI_MODEL | server | defaults to gemini-2.5-flash |
-| NEXT_PUBLIC_PAYMENT_LINK_PRACTICE / _PERFORM | public | your payment links |
+| GEMINI_MODEL | server | defaults to gemini-3.5-flash-lite, falls back to gemini-3.1-flash-lite |
+| NEXT_PUBLIC_PAYMENT_LINK_STARTER / _PLUS / _PRO | public | your payment links |
 | NEXT_PUBLIC_CONTACT_EMAIL | public | footer contact |
 | ADMIN_SECRET | secret | 24+ random characters, for plan activation |
 
@@ -43,7 +43,7 @@ A redirect back from checkout never activates a plan. After you confirm the paym
 ```bash
 curl -X POST https://YOUR-DOMAIN/api/admin/activate \
   -H "Authorization: Bearer $ADMIN_SECRET" -H "Content-Type: application/json" \
-  -d '{"email":"owner@company.com","plan":"perform","reference":"provider-payment-id","months":1}'
+  -d '{"email":"owner@company.com","plan":"pro","reference":"provider-payment-id","months":1}'
 ```
 Each reference works once. Automating this needs your provider's signed webhook.
 

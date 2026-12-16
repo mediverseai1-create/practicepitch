@@ -18,6 +18,7 @@ test("schema applies and row-level security isolates organisations", async () =>
   const db = new PGlite();
   await db.exec(stubs);
   await db.exec(readFileSync(new URL("../supabase/schema.sql", import.meta.url), "utf8"));
+  await db.exec(readFileSync(new URL("../supabase/002_plans.sql", import.meta.url), "utf8"));
   await db.exec(`insert into auth.users values ('${A}','a@x.test','{"company":"A Co"}'), ('${B}','b@x.test','{}')`);
   const orgA = (await db.query(`select org_id from public.profiles where id='${A}'`)).rows[0].org_id;
   await db.exec(`insert into public.deals(org_id, owner_id, name) values ('${orgA}','${A}','secret')`);

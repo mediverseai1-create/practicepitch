@@ -12,6 +12,6 @@ export default async function Scorecards() {
         <table className="table"><tbody>{s.criteria.map((c) => <tr key={c.name}><td><span className="text-paper">{c.name}</span><br />{c.description}</td><td>×{c.weight}</td></tr>)}</tbody></table>
         {s.custom && manager && <div className="mt-3"><Delete table="scorecards" id={s.key} /></div>}</div>))}</div>
     <h2 className="h3 mb-4 mt-12 !text-xl">New scorecard</h2>
-    {planId === "free" ? <Upgrade plan="Practice and Perform" /> : manager ? <ActionForm action={saveScorecard} submit="Save scorecard" className="card max-w-2xl space-y-4" fields={[{ name: "name", label: "Name", required: true }, { name: "criteria", label: "One criterion per line: name | what good looks like | weight 1-5", type: "textarea", required: true, placeholder: "Named the next step | Agreed a date and time | 3" }]} /> : <p className="copy">Ask a manager to create scorecards.</p>}
+    {planId === "free" ? <Upgrade plan="any paid plan" /> : manager ? <ActionForm action={saveScorecard} submit="Save scorecard" className="card max-w-2xl space-y-4" fields={[{ name: "name", label: "Name", required: true }, { name: "criteria", label: "One criterion per line: name | what good looks like | weight 1-5", type: "textarea", required: true, placeholder: "Named the next step | Agreed a date and time | 3" }]} /> : <p className="copy">Ask a manager to create scorecards.</p>}
   </>);
 }

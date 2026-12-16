@@ -1,37 +1,54 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-/** Original particle artwork: "tangle" (noise), "flow" (order), "scatter" (lift-off). */
-export default function Waves({ variant = "flow", className = "" }: { variant?: "tangle" | "flow" | "scatter"; className?: string }) {
+export type Variant = "tangle" | "flow" | "scatter" | "bloom";
+
+/** Original strand artwork: many fine, overlapping lines. Deterministic, so it looks the same on every load. */
+function strand(variant: Variant, k: number, i: number, u: number, t: number, h: number) {
+  const s = Math.sin, c = Math.cos;
+  if (variant === "tangle") return h * (0.34 + 0.34 * u + (k - 0.5) * (0.75 - u * 0.35))
+    + s(u * 9 + t + i * 0.37) * h * 0.09 + s(u * 23 - t + i * 1.7) * h * 0.045 + c(u * 4 + k * 9 + t) * h * 0.1;
+  if (variant === "scatter") return h * (0.72 - u * 0.25) + (k - 0.5) * h * (0.12 + u * u * 1.15) + s(u * 6 + t + k * 3) * h * 0.11 * (1 - u * 0.4) - u * u * h * 0.08;
+  if (variant === "bloom") { const pinch = 0.06 + Math.abs(u - 0.48) * 1.5; return h / 2 + (k - 0.5) * h * pinch * (0.8 + 0.3 * s(u * 5 + k * 6)) + s(u * 8 + t + k * 2.5) * h * 0.14 * (0.6 + 0.4 / (1 + Math.exp((u - 0.48) * 14))); }
+  return h * 0.62 + s(u * 7.5 + t + k * 2.2) * h * (0.3 - k * 0.14) + (k - 0.5) * h * 0.42 * c(u * 3.1 + t * 0.5);
+}
+
+export default function Waves({ variant = "flow", className = "" }: { variant?: Variant; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const c = ref.current!, x = c.getContext("2d")!;
-    let raf = 0, t = 0, visible = true;
+    const canvas = ref.current!, x = canvas.getContext("2d")!;
+    let raf = 0, t = 0, last = 0, visible = true;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const draw = () => {
-      const w = c.clientWidth, h = c.clientHeight, d = Math.min(devicePixelRatio, 2);
-      if (c.width !== w * d) { c.width = w * d; c.height = h * d; }
-      x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); x.fillStyle = "#e9e9e4";
-      const lines = 72;
-      for (let l = 0; l < lines; l++) {
-        const k = l / lines;
-        for (let px = 0; px < w; px += 2) {
-          const u = px / w;
-          let y = h / 2 + Math.sin(u * 7 + t + k * 4) * h * 0.18 * Math.sin(k * 3 + u * 3) + (k - 0.5) * h * 0.5 * Math.abs(Math.cos(u * 4.2 + t * 0.4));
-          if (variant === "tangle") y += Math.sin(u * 31 + l * 9 + t * 2) * h * 0.07 + Math.cos(u * 17 + l * 3) * h * 0.09;
-          if (variant === "scatter") y = h * 0.55 + (k - 0.5) * h * 1.1 * u + Math.sin(u * 5 + t + k * 2) * h * 0.12 * (1 - u * 0.5) - u * u * h * 0.12;
-          if (variant === "scatter" && u > 0.6 && (px * 7 + l * 13) % 29 > 4) continue;
-          x.globalAlpha = 0.1 + 0.5 * Math.abs(Math.sin(u * 3 + k * 5));
-          x.fillRect(px, y, 1.1, 1.1);
+      const w = canvas.clientWidth, h = canvas.clientHeight, d = Math.min(devicePixelRatio, 2);
+      if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = w * d; canvas.height = h * d; }
+      x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
+      x.strokeStyle = x.fillStyle = "#eeede6"; x.lineWidth = 0.55;
+      const n = 90;
+      for (let i = 0; i < n; i++) {
+        const k = i / n;
+        x.globalAlpha = 0.13 + 0.42 * Math.abs(Math.sin(k * 11 + 1)) ** 3;
+        x.setLineDash(i % 6 === 0 ? [1, 3] : []);
+        x.beginPath();
+        const stop = variant === "scatter" ? w * (0.6 + 0.35 * Math.abs(Math.sin(i * 2.3))) : w;
+        for (let px = 0; px <= stop; px += 4) {
+          const y = strand(variant, k, i, px / w, t, h);
+          if (px) x.lineTo(px, y); else x.moveTo(px, y);
         }
+        x.stroke();
+        x.globalAlpha = 0.7;
+        for (let j = 0; j < 4; j++) { const px = w * (((i * 61 + j * 263) % 997) / 997); if (px < stop) x.fillRect(px, strand(variant, k, i, px / w, t, h) + ((i + j) % 5) - 2, 1, 1); }
       }
-      if (variant === "scatter") { x.globalAlpha = 0.5; for (let i = 0; i < 24; i++) { const px = w * (0.55 + ((i * 37) % 45) / 100), py = h * (((i * 53) % 90) / 100 + 0.05); x.fillRect(px - 3, py, 7, 1); x.fillRect(px, py - 3, 1, 7); } }
+      if (variant === "scatter" || variant === "bloom") {
+        x.globalAlpha = 0.6;
+        for (let i = 0; i < 26; i++) { const px = w * (0.58 + ((i * 37) % 41) / 100), py = h * (((i * 53) % 88) / 100 + 0.06); x.fillRect(px - 3.5, py, 8, 0.8); x.fillRect(px + 0.1, py - 3.5, 0.8, 8); }
+      }
     };
-    const loop = () => { if (visible) { t += 0.006; draw(); } raf = requestAnimationFrame(loop); };
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }); io.observe(c);
-    if (still) draw(); else loop();
-    addEventListener("resize", draw);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener("resize", draw); };
+    const loop = (now: number) => { if (visible && now - last > 40) { last = now; t += 0.012; draw(); } raf = requestAnimationFrame(loop); };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }); io.observe(canvas);
+    const ro = new ResizeObserver(draw); ro.observe(canvas);
+    if (!still) raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
   }, [variant]);
   return <canvas ref={ref} aria-hidden className={`block w-full ${className}`} />;
 }

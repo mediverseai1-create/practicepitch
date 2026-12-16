@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   const secret = process.env.ADMIN_SECRET ?? "";
   const given = Buffer.from(req.headers.get("authorization") ?? ""), want = Buffer.from(`Bearer ${secret}`);
   if (secret.length < 24 || !configured() || given.length !== want.length || !timingSafeEqual(given, want)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
-  const body = z.object({ email: z.email(), plan: z.enum(["free", "practice", "perform"]), reference: z.string().min(4).max(200), months: z.number().int().min(1).max(36).default(1) }).safeParse(await req.json().catch(() => null));
+  const body = z.object({ email: z.email(), plan: z.enum(["free", "starter", "plus", "pro"]), reference: z.string().min(4).max(200), months: z.number().int().min(1).max(36).default(1) }).safeParse(await req.json().catch(() => null));
   if (!body.success) return NextResponse.json({ error: "Send email, plan, reference and optional months." }, { status: 400 });
   const db = adminClient(), { email, plan, reference, months } = body.data;
   const { data: who } = await db.from("profiles").select("org_id").eq("email", email.toLowerCase()).maybeSingle();

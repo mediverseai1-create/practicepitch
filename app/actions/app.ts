@@ -24,8 +24,9 @@ async function spend(kind: "roleplays" | "calls" | "scout") {
   if (error) throw new Error(error.message);
   if (!data) throw new UserError(`Your ${plan.name} plan allowance for this month is used up or not included. See Billing to upgrade.`);
 }
-async function paid() { const c = await context(); if (c.planId === "free") throw new UserError("This feature needs a Practice or Perform plan."); return c; }
-async function perform() { const c = await context(); if (!c.plan.perform) throw new UserError("This feature needs the Perform plan."); return c; }
+async function paid() { const c = await context(); if (c.planId === "free") throw new UserError("This feature needs a paid plan."); return c; }
+async function perform() { const c = await context(); if (!c.plan.perform) throw new UserError("This feature needs the Plus or Pro plan."); return c; }
+async function dealsPlan() { const c = await context(); if (!c.plan.deals) throw new UserError("Deals need the Pro plan."); return c; }
 async function managerOnly() { const c = await context(); if (!c.manager) throw new UserError("Only owners and managers can do this."); return c; }
 function must(error: { message: string } | null) { if (error) throw new Error(error.message); }
 
@@ -140,7 +141,7 @@ export async function uploadCall(_: State, f: FormData): Promise<State> {
     const card = (await scorecardList()).find((s) => s.key === i.scorecard);
     if (!card) throw new UserError("Choose a scorecard.");
     let deal: string | null = null;
-    if (i.deal) {
+    if (i.deal && (await context()).plan.deals) {
       const { data } = await admin.from("deals").select("id,owner_id").eq("id", i.deal).eq("org_id", org.id).maybeSingle();
       if (data && (manager || data.owner_id === me.id)) deal = data.id;
     }
@@ -168,7 +169,7 @@ export async function uploadCall(_: State, f: FormData): Promise<State> {
 export async function saveDeal(_: State, f: FormData): Promise<State> {
   try {
     const { id, ...row } = read(z.object({ id: z.string().max(60).default(""), name: text(120), account: text(120), stage: z.enum(STAGES as [string, ...string[]]), value: z.coerce.number().min(0).max(1e11), notes: z.string().max(4000).default("") }), f);
-    const { admin, org, me, manager } = await perform();
+    const { admin, org, me, manager } = await dealsPlan();
     if (id) {
       let q = admin.from("deals").update(row).eq("id", id).eq("org_id", org.id);
       if (!manager) q = q.eq("owner_id", me.id);
@@ -180,7 +181,7 @@ export async function saveDeal(_: State, f: FormData): Promise<State> {
 export async function coachDeal(_: State, f: FormData): Promise<State> {
   try {
     const id = z.uuid().parse(f.get("id"));
-    const { db, admin } = await perform();
+    const { db, admin } = await dealsPlan();
     const { data: deal } = await db.from("deals").select("*").eq("id", id).single(); // RLS confirms access
     if (!deal) throw new UserError("Deal not found.");
     const { data: calls } = await db.from("sessions").select("title,created_at,review").eq("deal_id", id).limit(10);
@@ -199,7 +200,7 @@ export async function askScout(_: State, f: FormData): Promise<State> {
     await spend("scout");
     const [{ data: s }, { data: d }, { data: p }] = await Promise.all([
       db.from("sessions").select("user_id,kind,title,score,created_at,review").eq("status", "scored").order("created_at", { ascending: false }).limit(40),
-      plan.perform ? db.from("deals").select("name,account,stage,value,notes").limit(40) : Promise.resolve({ data: [] }),
+      plan.deals ? db.from("deals").select("name,account,stage,value,notes").limit(40) : Promise.resolve({ data: [] }),
       db.from("profiles").select("id,full_name"),
     ]);
     const names = new Map(p?.map((x) => [x.id, x.full_name]));

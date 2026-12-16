@@ -8,7 +8,7 @@ import { context } from "@/lib/context";
 export default async function Deal({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { db, plan } = await context();
-  if (!plan.perform) return <Upgrade plan="Perform" />;
+  if (!plan.deals) return <Upgrade plan="Pro" />;
   const { data: d } = await db.from("deals").select("*").eq("id", id).maybeSingle();
   if (!d) notFound();
   const { data: calls } = await db.from("sessions").select("id,title,kind,score,status,created_at").eq("deal_id", id);
