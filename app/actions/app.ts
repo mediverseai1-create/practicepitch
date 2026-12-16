@@ -157,7 +157,7 @@ export async function uploadCall(_: State, f: FormData): Promise<State> {
     }
     if (!audio && raw.trim().length < 80) throw new UserError("Paste or upload a transcript of at least a few lines.");
     await spend("calls");
-    if (audio) raw = await gemini("Transcribe this sales call. One line per turn as 'Speaker: words'. Output only the transcript.", [{ role: "user", parts: [{ inline_data: { mime_type: audio.type, data: audio.bytes.toString("base64") } }] }]);
+    if (audio) raw = await gemini("Transcribe this sales call. One line per turn as 'Rep: words' for the seller and 'Buyer: words' for the prospect. With several people on one side, number them, such as 'Buyer 2: words'. Output only the transcript.", [{ role: "user", parts: [{ inline_data: { mime_type: audio.type, data: audio.bytes.toString("base64") } }] }]);
     const transcript = parseTranscript(raw.slice(0, 60000));
     const r = await review(transcript, card.criteria, i.language, "call");
     if (audio) must((await admin.storage.from("calls").upload(audio.path, audio.bytes, { contentType: audio.type })).error);

@@ -1,4 +1,4 @@
-# Completion report (14 Dec 2026)
+# Completion report (16 Dec 2026)
 
 ## Built
 - Public: home, 3 product, 5 use case, 5 industry, pricing, enterprise, integrations, blog + 6 articles, 3 labelled scenarios,
@@ -16,13 +16,25 @@ Next.js 16.5.1, React 19.3, TypeScript 5.9, built with Node 24.19 (target Node 2
 - Production build: passed. Type check: passed.
 - `npm test`: scoring, CSV, transcript parsing, schema and row-level security (in-memory Postgres with Supabase stand-ins).
 - HTTP check of 35 routes: expected statuses; /app redirects to sign in; 47 internal links, none broken.
-- Visual: home and pricing checked in browser at 1024px, home at 375px.
+- Visual: homepage section by section against the reference at 1366x650; pricing at the same size.
+
+## Tested against the live Supabase and Gemini (temporary account, deleted afterwards)
+- Sign in, sign out, protected routes, activation endpoint (Pro).
+- Roleplay with AI replies and scoring; custom scorecard; AI buyer draft and save.
+- Audio call upload: transcription, private storage, scoring, follow-up draft, deal link.
+- Deal creation and coaching, assignment through to completion, Scout, dashboard, analytics, leaderboard, team, settings, CSV export.
+- As that user, the database API refused a plan change, reading the join code and calling the usage function; a score edit changed nothing.
+- Demo request form saved a lead. Dashboard at 375px has no sideways scrolling.
+
+## Plans
+Free $0, Starter $47, Plus $57, Pro $97 a month. What each includes is in `lib/plans.ts`. Payment links are Stripe test links.
 
 ## Not verified
-- Anything needing real credentials: sign-up and email flows, database writes from the app, Gemini replies and scoring,
-  audio transcription, storage upload, payment links, activation endpoint.
+- Sign-up and password-reset emails (the test account was created already confirmed).
+- A real Stripe payment. Text transcript upload against the live services. A second team member joining, and separation
+  between two organisations on the live database (covered by the in-memory schema test).
 - Voice input and playback (needs a microphone and a supporting browser).
-- Hostinger build and runtime. Visual comparison of every page, and tablet sizes.
+- Hostinger build and runtime, and Node 22. Visual comparison of every page, and tablet sizes.
 
 ## Differences from the reference
 - Original brand, logo, wording and artwork. Layout, palette, fonts and section order follow the reference; it is not pixel identical,
