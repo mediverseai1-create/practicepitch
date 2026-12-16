@@ -19,7 +19,7 @@ export default async function Buyers({ searchParams }: { searchParams: Promise<{
       <div key={b.key} className="card">
         <div className="mb-3 flex justify-between"><span className="flex h-10 w-10 items-center justify-center bg-bone font-mono text-ink">{b.name[0]}</span><span className="tag h-fit">{b.difficulty}</span></div>
         <p className="h4">{b.name}</p><p className="copy mb-3">{b.title}, {b.company}</p><span className="tag">{b.call_type}</span>
-        <details className="mt-4"><summary className="btn-line cursor-pointer list-none">Practise</summary>
+        <details className="mt-4"><summary className="btn-line cursor-pointer list-none">Practice</summary>
           <ActionForm action={startRoleplay} submit="Start call" pendingText="Dialling…" className="mt-4 space-y-3" fields={[{ name: "buyer", label: "", type: "hidden", value: b.key }, { name: "scorecard", label: "Scorecard", type: "select", options: cards.map((c) => [c.key, c.name]), value: cardFor[b.call_type] ?? "cold" }, { name: "language", label: "Language", type: "select", options: LANGUAGES }]} />
         </details>
         {manager && b.key.length > 20 && <div className="mt-3"><Delete table="buyers" id={b.key} /></div>}

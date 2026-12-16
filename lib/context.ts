@@ -6,7 +6,7 @@ import { PLANS, type PlanId } from "./plans";
 import { adminClient, userClient } from "./supabase";
 import { BUILTIN_BUYERS, BUILTIN_SCORECARDS, type BuyerSpec, type Criterion } from "./defaults";
 
-/** The signed-in user, their organisation and effective plan. */
+/** The signed-in user, their organization and effective plan. */
 export const context = cache(async () => {
   if (!configured()) redirect("/login");
   const db = await userClient();

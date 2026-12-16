@@ -17,10 +17,10 @@ export function PracticeMock() {
   const chips: [string, boolean][] = [["Asked for time?", true], ["Used research?", false], ["Next step agreed?", false], ["Meeting booked?", false]];
   return (<div><div className="grid gap-2 md:grid-cols-[2fr_3fr]">
     <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-3 border border-rule px-3 py-2.5 text-[10px] text-muted"><span>▶</span><span className="h-px flex-1 bg-rule"><span className="block h-px w-1/12 bg-paper" /></span><span className="font-mono">02:14</span></div>
+      <div className="flex items-center gap-3 border border-rule px-3 py-2.5 text-[10px] text-muted"><span>▸</span><span className="h-px flex-1 bg-rule"><span className="block h-px w-1/12 bg-paper" /></span><span className="font-mono">02:14</span></div>
       <div className="flex-1 space-y-2.5 border border-rule p-2.5">
         <div className="flex items-center justify-between"><p className="font-mono text-[9px] uppercase">Transcript</p><span className="w-1/2 border border-rule px-2 py-1 text-[9px] text-dim">⌕ Search</span></div>
-        <Bubble who="Dana Ruiz" t="0:02" ai>This is Dana. I don&apos;t recognise the number.</Bubble>
+        <Bubble who="Dana Ruiz" t="0:02" ai>This is Dana. I don&apos;t recognize the number.</Bubble>
         <Bubble who="You" t="0:05" me>Hi Dana, Sam from Northwind. You weren&apos;t expecting me.</Bubble>
         <Bubble who="Dana Ruiz" t="0:09" ai>No, I wasn&apos;t. What is it?</Bubble>
         <Bubble who="You" t="0:12" me>Could I take half a minute on why I rang, then you decide?</Bubble>
@@ -32,7 +32,7 @@ export function PracticeMock() {
       <div className="mb-4 flex gap-1.5 overflow-hidden text-[9px] font-semibold">{chips.map(([l, ok], i) => <div key={l} className={`min-w-[88px] flex-1 border border-rule p-2 leading-tight ${i ? "" : "bg-panel"}`}><span className={ok ? "text-good" : "text-bad"}>{ok ? "●" : "✕"}</span> {l}</div>)}</div>
       <p className="text-[11px] font-semibold"><span className="text-good">●</span> Asked for time?</p><p className="ml-4 text-[9px] text-dim">Opener</p>
       <div className="mt-3 border border-rule bg-panel p-3 text-[10px] leading-relaxed text-muted">
-        <p className="mb-2 font-mono text-[9px] uppercase text-paper">✦ PracticePitch AI</p>
+        <p className="mb-2 font-mono text-[9px] uppercase text-paper">PracticePitch AI</p>
         <p className="mb-2 font-semibold text-paper">Why were you scored this way?</p>
         <ol className="list-decimal space-y-1.5 pl-4"><li>The review looked at the first exchange of the call.</li><li>At 0:12 you said: “Could I take half a minute on why I rang, then you decide?”</li><li>This meets the criterion because:
           <ol className="mt-1 list-[lower-alpha] pl-4"><li>You named a short, specific window.</li><li>You left the choice to continue with the buyer.</li></ol></li><li>Dana accepted: “Half a minute. Go.”</li></ol>
@@ -44,11 +44,11 @@ export function PracticeMock() {
 
 export function PerformMock() {
   return (<div><div className="border border-rule">
-    <div className="flex items-center justify-between border-b border-rule px-4 py-3 text-xs font-semibold"><span>▣ Harbor Freightways · Discovery</span><span className="border border-rule px-2 py-1 text-[10px] font-normal">↗ Share</span></div>
+    <div className="flex items-center justify-between border-b border-rule px-4 py-3 text-xs font-semibold"><span>Harbor Freightways · Discovery</span><span className="border border-rule px-2 py-1 text-[10px] font-normal">→ Share</span></div>
     <div className="grid md:grid-cols-[2fr_3fr]">
       <div className="space-y-3 border-rule p-4 md:border-r">
         <div className="relative"><Person className="aspect-[16/9] w-full" /><span className="absolute bottom-2 left-2 bg-ink/80 px-2 py-0.5 text-[9px]">Priya</span><Person className="absolute bottom-2 right-2 h-12 w-14 border border-bone/60" /></div>
-        <p className="flex items-center gap-2 text-[10px] text-muted">▶ <span className="h-px flex-1 bg-rule"><span className="block h-px w-1/2 bg-paper" /></span> 08:42</p>
+        <p className="flex items-center gap-2 text-[10px] text-muted">▸ <span className="h-px flex-1 bg-rule"><span className="block h-px w-1/2 bg-paper" /></span> 08:42</p>
         <p className="text-[10px] text-muted"><b className="text-paper">Priya</b> 08:42<br />We add twelve reps in spring and managers can&apos;t shadow everyone already.</p>
         <p className="text-[10px] text-muted"><b className="text-paper">You</b> 09:06<br />What happens to your ramp target if that stays true?</p>
       </div>
@@ -57,7 +57,7 @@ export function PerformMock() {
         <p className="text-[10px] text-dim">Discovery scorecard</p>
         <p className="mb-3 flex justify-between text-xs font-semibold"><span>Overall score</span><span className="text-lg">78%</span></p>
         <p className="flex justify-between border-t border-rule py-2.5"><span><span className="text-good">●</span> Surfaced a business problem</span><span>2/2</span></p>
-        <p className="mb-2 border-l border-rule pl-3 text-[10px] text-muted">“Managers can&apos;t shadow everyone already.” <span className="ml-1 border border-rule px-1">08:42 ↗</span></p>
+        <p className="mb-2 border-l border-rule pl-3 text-[10px] text-muted">“Managers can&apos;t shadow everyone already.” <span className="ml-1 border border-rule px-1">08:42 →</span></p>
         <p className="flex justify-between border-t border-rule py-2.5"><span><span className="text-good">●</span> Tied value to that problem</span><span>2/2</span></p>
         <p className="flex justify-between border-t border-rule py-2.5"><span>◐ Put a number on the impact</span><span>1/2</span></p>
         <div className="mt-2 border border-rule bg-panel p-3"><p className="mb-1 font-semibold">Coaching opportunity</p><p className="text-muted">Ask what a slow ramp costs per month before presenting.</p></div>

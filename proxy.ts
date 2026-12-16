@@ -18,6 +18,12 @@ export async function proxy(req: NextRequest) {
     },
   });
   const { data } = await sb.auth.getUser();
-  return isApp && !data.user ? toLogin() : res;
+  if (isApp && !data.user) return toLogin();
+  // A signed-in visitor who picks a plan goes straight to billing.
+  if (data.user && req.method === "GET" && ["/login", "/signup"].includes(req.nextUrl.pathname)) {
+    const plan = req.nextUrl.searchParams.get("plan");
+    return NextResponse.redirect(new URL(plan && /^(starter|plus|pro)$/.test(plan) ? `/app/billing?plan=${plan}` : "/app", req.url));
+  }
+  return res;
 }
-export const config = { matcher: ["/app/:path*", "/reset-password"] };
+export const config = { matcher: ["/app/:path*", "/reset-password", "/login", "/signup"] };

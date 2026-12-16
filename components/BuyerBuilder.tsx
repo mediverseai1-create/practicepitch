@@ -14,7 +14,7 @@ export default function BuyerBuilder() {
     <ActionForm key={JSON.stringify(d)} action={saveBuyer} submit="Save buyer" fields={[
       { name: "name", label: "2. Name", value: d.name, required: true }, { name: "title", label: "Job title", value: d.title, required: true }, { name: "company", label: "Company", value: d.company, required: true },
       { name: "call_type", label: "Call type", value: d.call_type ?? "Discovery", required: true }, { name: "difficulty", label: "Difficulty", type: "select", options: ["Easy", "Medium", "Hard"], value: d.difficulty ?? "Medium" },
-      { name: "brief", label: "Behaviour and hidden concerns", type: "textarea", value: d.brief, required: true }, { name: "opening", label: "First line they say", value: d.opening ?? "Hello?", required: true },
+      { name: "brief", label: "Behavior and hidden concerns", type: "textarea", value: d.brief, required: true }, { name: "opening", label: "First line they say", value: d.opening ?? "Hello?", required: true },
     ]} />
   </div>);
 }

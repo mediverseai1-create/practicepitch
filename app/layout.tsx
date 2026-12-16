@@ -5,8 +5,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: { default: "PracticePitch | AI sales practice and call coaching", template: "%s | PracticePitch" },
-  description: "Rehearse sales conversations with AI buyers, score real calls and coach every rep on what to do next.",
+  title: { default: "PracticePitch | AI-native sales performance platform", template: "%s | PracticePitch" },
+  description: "AI that simulates buyers, analyzes sales calls, flags deal risk and recommends the next action for B2B revenue teams.",
 };
 export default function Root({ children }: { children: React.ReactNode }) {
   return <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}><body>{children}</body></html>;

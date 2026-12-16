@@ -13,7 +13,7 @@ export async function userClient() {
     },
   });
 }
-/** Bypasses row-level security. Server only; always scope queries by organisation. */
+/** Bypasses row-level security. Server only; always scope queries by organization. */
 export function adminClient() {
   return createClient(SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
 }

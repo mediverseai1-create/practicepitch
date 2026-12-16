@@ -3,15 +3,15 @@ import Waves from "./Waves";
 
 export const Arrow = () => <span aria-hidden>→</span>;
 
-export function Buttons({ primary = ["Book a demo", "/book-a-demo"], secondary = ["Try a roleplay", "/signup"] }: { primary?: readonly string[]; secondary?: readonly string[] }) {
+export function Buttons() {
   return (<div className="flex flex-wrap gap-2.5">
-    <Link href={primary[1]} className="btn-solid">{primary[0]} <Arrow /></Link>
-    <Link href={secondary[1]} className="btn-line">{secondary[0]} <Arrow /></Link>
+    <Link href="/signup" className="btn-solid">Sign up <Arrow /></Link>
+    <Link href="/login" className="btn-line">Log in <Arrow /></Link>
   </div>);
 }
 
 export function Faq({ items, title = "Frequently\nasked questions" }: { items: readonly (readonly [string, string])[]; title?: string }) {
-  const q = encodeURIComponent("What is PracticePitch, an AI sales practice platform, and how could it help a sales team?");
+  const q = encodeURIComponent("What is PracticePitch, an AI sales performance platform, and what can it do for a revenue team?");
   const ai = [["ChatGPT", `https://chatgpt.com/?q=${q}`], ["Claude", `https://claude.ai/new?q=${q}`], ["Perplexity", `https://www.perplexity.ai/search?q=${q}`], ["Google", `https://www.google.com/search?udm=50&q=${q}`], ["Grok", `https://grok.com/?q=${q}`]];
   return (<section className="border-t border-rule"><div className="wrap grid gap-10 py-16 lg:grid-cols-[2fr_3fr]">
     <div><p className="kicker mb-4">Questions</p><h2 className="h2 whitespace-pre-line">{title}</h2>
@@ -27,7 +27,7 @@ export function Faq({ items, title = "Frequently\nasked questions" }: { items: r
   </div></section>);
 }
 
-export function Cta({ title = "Make your strongest selling\nthe way everyone sells.", text = "Open a free account, pick an AI buyer and run your first conversation. You will get a scored review showing what landed, what slipped and what to try next." }) {
+export function Cta({ title = "Make your best rep\nthe baseline.", text = "Put AI to work on your revenue conversations. It simulates the buyer, scores the call, cites the evidence and names the next move." }) {
   return (<section className="border-t border-rule"><div className="wrap grid min-h-[390px] items-center gap-8 py-12 md:grid-cols-[2fr_3fr]">
     <div><h2 className="h2 whitespace-pre-line">{title}</h2><p className="copy mt-5 mb-7 max-w-lg">{text}</p><Buttons /></div>
     <Waves variant="bloom" className="h-72 md:h-[340px]" />

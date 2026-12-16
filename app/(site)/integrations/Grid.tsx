@@ -3,12 +3,12 @@ import { useState } from "react";
 
 const cats: Record<string, string[]> = {
   CRM: ["Salesforce", "HubSpot", "Microsoft Dynamics", "Pipedrive"],
-  Diallers: ["Aircall", "Dialpad", "RingCentral", "Zoom Phone", "Orum", "Outreach", "Salesloft"],
+  Dialers: ["Aircall", "Dialpad", "RingCentral", "Zoom Phone", "Orum", "Outreach", "Salesloft"],
   "Meeting recorders": ["Zoom", "Google Meet", "Microsoft Teams", "Gong", "Chorus", "Fireflies"],
   LMS: ["WorkRamp", "Seismic", "Highspot", "Mindtickle", "Showpad"],
   "Team communication": ["Slack", "Teams Chat"],
 };
-const how: Record<string, string> = { CRM: "CSV export", Diallers: "File import", "Meeting recorders": "File import", LMS: "CSV export", "Team communication": "Share a link" };
+const how: Record<string, string> = { CRM: "CSV export", Dialers: "File import", "Meeting recorders": "File import", LMS: "CSV export", "Team communication": "Share a link" };
 
 export default function Grid() {
   const [cat, setCat] = useState("All"), [q, setQ] = useState("");

@@ -233,8 +233,8 @@ export async function joinOrg(_: State, f: FormData): Promise<State> {
     const { code } = read(z.object({ code: text(40, 8) }), f);
     const { admin, me, org } = await context();
     const { data: target } = await admin.from("organizations").select("id").eq("join_code", code.toLowerCase()).maybeSingle();
-    if (!target) throw new UserError("That code was not recognised.");
-    if (target.id === org.id) throw new UserError("You are already in this organisation.");
+    if (!target) throw new UserError("That code was not recognized.");
+    if (target.id === org.id) throw new UserError("You are already in this organization.");
     const { count } = await admin.from("profiles").select("id", { count: "exact", head: true }).eq("org_id", org.id);
     if (me.role === "owner" && (count ?? 0) > 1) throw new UserError("An owner cannot leave a team that still has members.");
     must((await admin.from("profiles").update({ org_id: target.id, role: "rep" }).eq("id", me.id)).error);

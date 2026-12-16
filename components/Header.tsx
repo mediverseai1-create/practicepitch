@@ -29,7 +29,7 @@ export default function Header() {
           {drop("Solutions")}<Link href="/pricing" className={item}>Pricing</Link>{drop("Resources")}<Link href="/enterprise" className={item}>Enterprise</Link>
         </nav>
         <div className="hidden justify-end gap-4 lg:flex">
-          <Link href="/login" className="btn-line px-4">Login</Link><Link href="/book-a-demo" className="btn-solid px-4">Book a demo</Link>
+          <Link href="/login" className="btn-line px-4">Log in</Link><Link href="/signup" className="btn-solid px-4">Sign up</Link>
         </div>
         <button className="btn-line lg:hidden" onClick={() => setMobile(!mobile)} aria-expanded={mobile}>{mobile ? "Close" : "Menu"}</button>
       </div>
@@ -53,7 +53,7 @@ export default function Header() {
           ))}
           <Link href="/pricing" className="kicker block border-b border-rule py-3">Pricing</Link>
           <Link href="/enterprise" className="kicker block py-3">Enterprise</Link>
-          <div className="mt-4 grid grid-cols-2 gap-3"><Link href="/login" className="btn-line">Login</Link><Link href="/book-a-demo" className="btn-solid">Book a demo</Link></div>
+          <div className="mt-4 grid grid-cols-2 gap-3"><Link href="/login" className="btn-line">Log in</Link><Link href="/signup" className="btn-solid">Sign up</Link></div>
         </div>
       )}
     </header>

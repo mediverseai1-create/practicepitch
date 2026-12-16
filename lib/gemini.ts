@@ -6,7 +6,7 @@ export class AiError extends Error {}
 
 export async function gemini(system: string, contents: Msg[], json = false): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new AiError("AI is not configured. Add GEMINI_API_KEY on the server.");
+  if (!key) throw new AiError("AI is temporarily unavailable. Please try again shortly.");
   const models = [...new Set([process.env.GEMINI_MODEL || "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])];
   let res: Response | undefined;
   for (const model of models) {

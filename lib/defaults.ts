@@ -8,7 +8,7 @@ export const BUILTIN_BUYERS: BuyerSpec[] = [
   b("ines", "Ines Park", "Finance Lead", "a growing agency", "Objection handling", "Hard", "I've seen the proposal. Honestly, it's more than we planned to spend.", "Price focused. A cheaper competitor is quoting. Will move if value is tied to measurable savings."),
   b("tom", "Tom Adler", "Head of Support", "an online retailer", "Renewal", "Medium", "Before we talk renewal, we had a few problems this year.", "Frustrated by two incidents. Wants acknowledgement and a plan before any discussion of price."),
   b("asha", "Asha Nair", "IT Manager", "a financial advisory", "Demo", "Medium", "Show me, but security questions come first for us.", "Detail minded. Asks about data handling and permissions. Dislikes vague answers."),
-  b("leo", "Leo Grant", "Founder", "a ten person start-up", "Cold call", "Easy", "Hey, Leo speaking. What can I do for you?", "Friendly and curious, short on budget, decides quickly if the problem is real."),
+  b("leo", "Leo Grant", "Founder", "a ten person start-up", "Cold call", "Easy", "Hey, Leo speaking. What is this about?", "Friendly and curious, short on budget, decides quickly if the problem is real."),
 ];
 
 export const BUILTIN_SCORECARDS: { key: string; name: string; criteria: Criterion[] }[] = [

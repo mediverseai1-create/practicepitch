@@ -45,3 +45,12 @@ Free $0, Starter $47, Plus $57, Pro $97 a month. What each includes is in `lib/p
   call recording, screen-share or multi-party roleplay, browser extension, or automations.
 - No automatic payment webhook. No rate limiting or CAPTCHA on public forms (only a hidden trap field).
 - Custom buyers and scorecards can be added and deleted, not edited.
+
+## Revision (16 Dec 2026): B2B positioning and clean-up
+This replaces the page list above. Removed: demo and data request forms, customer scenarios, demos, change log, careers,
+partners, wall of love and competitions. Marketing buttons are now Sign up and Log in only.
+Before launch:
+- Set `NEXT_PUBLIC_SITE_URL` to the live domain and `NEXT_PUBLIC_CONTACT_EMAIL` to a monitored address.
+- Supabase, Authentication, URL Configuration: set Site URL to the live domain and add `https://YOUR-DOMAIN/auth/callback**` to Redirect URLs.
+- Paste `supabase/email-templates/` into Authentication, Email Templates, and configure your own SMTP sender.
+- Have the legal pages reviewed and add the legal entity name and address.
